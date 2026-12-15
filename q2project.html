@@ -1,0 +1,52 @@
+<html>
+<head>
+<title>my website</title>
+<style>
+body {
+  background-color: black;
+  text-align: center;
+  margin: 0;
+}
+
+#pic {
+  width: 100vmin;
+  height: 100vmin;
+  cursor: pointer;
+  transition: opacity 0.5s;
+}
+</style>
+</head>
+<body>
+
+<!-- rabgnidaol/lmth/enOleveL/gro.seiticoen.gra-cs//:sptth -->
+
+<img id="pic" src="1.jpg" onclick="nextPic()">
+
+<script>
+var num = 1;
+var wait = false;
+
+function nextPic() {
+  if (wait == false) {
+    wait = true;
+    document.getElementById("pic").style.opacity = 0;
+    setTimeout(changePic, 500);
+  }
+}
+
+function changePic() {
+  num = num + 1;
+  if (num > 9) {
+    num = 1;
+  }
+  document.getElementById("pic").src = num + ".jpg";
+}
+
+document.getElementById("pic").onload = function() {
+  document.getElementById("pic").style.opacity = 1;
+  wait = false;
+}
+</script>
+
+</body>
+</html>
